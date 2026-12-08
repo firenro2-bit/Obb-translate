@@ -17,15 +17,13 @@ jobs:
           java-version: 17
       - name: Prepare www
         run: |
-          echo "--- Cay thu muc ---"
-          find . -path ./node_modules -prune -o -type f -not -path "./.git/*" -print | head -50
+          mkdir -p /tmp/src
+          unzip -o obb-translator.zip -d /tmp/src
+          F=$(find /tmp/src -name index.html | head -1)
+          echo "Tim thay: $F"
+          if [ -z "$F" ]; then echo "KHONG CO index.html trong zip"; exit 1; fi
           mkdir -p www
-          if [ ! -f www/index.html ]; then
-            F=$(find . -name index.html -not -path "./node_modules/*" -not -path "./android/*" -not -path "./.git/*" | head -1)
-            echo "Tim thay: $F"
-            if [ -z "$F" ]; then echo "KHONG CO index.html trong repo"; exit 1; fi
-            cp "$F" www/index.html
-          fi
+          cp "$F" www/index.html
           ls -l www
       - run: npm install
       - run: npx cap add android
