@@ -17,19 +17,15 @@ jobs:
           java-version: 17
       - name: Prepare www
         run: |
-          echo "--- Cây thư mục ---"
+          echo "--- Cay thu muc ---"
           find . -path ./node_modules -prune -o -type f -not -path "./.git/*" -print | head -50
           mkdir -p www
           if [ ! -f www/index.html ]; then
             F=$(find . -name index.html -not -path "./node_modules/*" -not -path "./android/*" -not -path "./.git/*" | head -1)
-            echo "Tìm thấy: $F"
-            if [ -z "$F" ]; then echo "KHÔNG CÓ index.html trong repo"; exit 1; fi
+            echo "Tim thay: $F"
+            if [ -z "$F" ]; then echo "KHONG CO index.html trong repo"; exit 1; fi
             cp "$F" www/index.html
           fi
-          ls -l www
-        run: |
-          mkdir -p www
-          if [ ! -f www/index.html ]; then cp index.html www/index.html; fi
           ls -l www
       - run: npm install
       - run: npx cap add android
